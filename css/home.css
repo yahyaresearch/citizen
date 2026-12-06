@@ -27,14 +27,16 @@ body.home-page { padding-top: 0; }
   padding-bottom: clamp(24px, 5vh, 56px);
   overflow: hidden;
   background-color: #FFFFFF;
-  background-image: url('/public/videos/poster.jpg');
-  background-image: image-set(
-    url('/public/videos/poster.webp') type('image/webp'),
-    url('/public/videos/poster.jpg') type('image/jpeg')
-  );
+  background-image: url('/videos/poster.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .company-hero {
+    background-image: url('/videos/poster-mobile.webp');
+  }
 }
 
 .hero-bg-video {

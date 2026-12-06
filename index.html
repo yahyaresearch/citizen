@@ -20,7 +20,8 @@
   <meta name="application-name" content="Citizen Softwares Pvt. Ltd.">
   <meta name="apple-mobile-web-app-title" content="Citizen Softwares">
   <link rel="preload" href="/assets/brand/logo-transparent.png" as="image">
-  <link rel="preload" href="/public/videos/poster.webp" as="image">
+  <link rel="preload" href="/videos/poster.webp" as="image" media="(min-width: 768px)">
+  <link rel="preload" href="/videos/poster-mobile.webp" as="image" media="(max-width: 767px)">
 
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
@@ -81,8 +82,8 @@
   </style>
 
   <!-- CSS (Cache-busted) -->
-  <link rel="stylesheet" href="/css/style.css?v=7.0">
-  <link rel="stylesheet" href="/css/home.css?v=7.0">
+  <link rel="stylesheet" href="/css/style.css?v=8.0">
+  <link rel="stylesheet" href="/css/home.css?v=8.0">
 
   <!-- Structured Data JSON-LD (SEO, AEO & GEO Knowledge Graph) -->
   <script type="application/ld+json">
@@ -506,14 +507,20 @@
              loop
              playsinline
              preload="auto"
-             poster="/public/videos/poster.webp"
+             poster="/videos/poster.webp"
              aria-hidden="true">
-        <source src="/public/videos/hero.mp4" type="video/mp4">
+        <source src="/videos/hero-mobile-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' media="(max-width: 767px)">
+        <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+        <source src="/videos/hero-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
+        <source src="/videos/hero.mp4" type="video/mp4">
       </video>
       <script>
         (function () {
           var v = document.getElementById('heroBgVideo');
           if (!v) return;
+          if (window.innerWidth < 768) {
+            v.setAttribute('poster', '/videos/poster-mobile.webp');
+          }
           var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
           var saveData = conn && conn.saveData;
