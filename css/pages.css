@@ -5,7 +5,10 @@
    ========================================================================== */
 
 /* Page-level padding for the floating pill nav */
-.inner-page { padding-top: 88px; background-color: #FFFFFF; }
+.inner-page { padding-top: 96px; background-color: #FFFFFF; }
+@media (max-width: 768px) {
+  .inner-page { padding-top: 82px; }
+}
 
 /* -------------------------------------------------------------------------
    Page Hero (inner pages)
@@ -803,7 +806,8 @@ textarea.form-input {
 .founder-card {
   position: relative;
   background: #FFFFFF;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
   border-radius: var(--r-card, 16px);
   padding: clamp(16px, 3vw, 32px);
   display: flex;

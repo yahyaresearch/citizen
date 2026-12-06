@@ -89,7 +89,6 @@
     const navLink = e.target.closest('.mobile-nav-link, .mobile-overlay .brand-link');
     if (navLink && overlayOpen) {
       const href = navLink.getAttribute('href');
-      // If no href or it's a telephone/email/whatsapp link, close immediately without intercepting
       if (!href || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me')) {
         closeOverlay();
         return;
@@ -97,18 +96,21 @@
 
       e.preventDefault();
       e.stopPropagation();
+      e.stopImmediatePropagation();
 
       if (isMobileNavigating) return;
       isMobileNavigating = true;
 
-      // Start the reverse circular wipe animation immediately (same as close button)
       closeOverlay();
 
-      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-      const targetPath = href.split('#')[0].split('/').pop() || 'index.html';
+      const normalizePath = (p) => {
+        const clean = (p || '').split('#')[0].split('?')[0].split('/').pop() || 'index';
+        return clean.replace(/\.html$/i, '') || 'index';
+      };
+      const currentPath = normalizePath(window.location.pathname);
+      const targetPath = normalizePath(href);
       const hash = href.includes('#') ? href.substring(href.indexOf('#')) : '';
 
-      // If already on the target page, smoothly scroll to anchor or top after wipe
       if (currentPath === targetPath) {
         setTimeout(() => {
           if (hash) {
@@ -118,14 +120,15 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           isMobileNavigating = false;
-        }, 550);
+        }, 280);
         return;
       }
 
-      // Navigating to a different page: let the reverse circular wipe play out, then navigate
+      // Close menu and navigate directly without getting stuck
       setTimeout(() => {
+        isMobileNavigating = false;
         window.location.href = href;
-      }, 550);
+      }, 180);
     }
   });
 
@@ -357,51 +360,16 @@
     } catch (e) {}
   }
 
-  // =========================================================================
-  // 8. Production-Ready Back Navigation & Clean History Stack
-  // Prevents accumulation of subpage-to-subpage history and ensures Back
-  // button always brings the user directly to the Home page at the top.
-  // =========================================================================
+  // Clean navigation from subpages without fighting browser history or overlay transitions
   (function initBackNavigation() {
     const path = window.location.pathname;
     const isHome = path === '/' || path === '' || path.endsWith('/index.html') || path.endsWith('\\index.html');
-
-    if (!isHome) {
-      // 1. Trap Back action on subpages so pressing Back directly lands on Home at the top
-      try {
-        window.history.pushState({ citizensoftwaressubpage: true }, document.title, window.location.href);
-      } catch (e) {}
-
-      window.addEventListener('popstate', function () {
-        window.location.replace('/index.html');
-      });
-
-      // 2. Intercept internal links from subpages to replace state instead of stacking history
-      document.addEventListener('click', function (e) {
-        const link = e.target.closest('a[href]');
-        if (!link) return;
-        const href = link.getAttribute('href');
-        if (!href) return;
-
-        // Skip anchors on current page, external links, telephone, mailto, whatsapp
-        if (href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me') || link.target === '_blank') {
-          return;
-        }
-
-        // Check if internal relative or absolute URL
-        try {
-          const targetUrl = new URL(link.href, window.location.href);
-          if (targetUrl.origin === window.location.origin) {
-            e.preventDefault();
-            // If target is home
-            if (targetUrl.pathname === '/' || targetUrl.pathname.endsWith('/index.html')) {
-              window.location.replace('/index.html' + targetUrl.hash);
-            } else {
-              // Target is another subpage: replace so history doesn't chain subpages
-              window.location.replace(targetUrl.pathname + targetUrl.search + targetUrl.hash);
-            }
-          }
-        } catch (err) {}
+    if (!isHome && siteHeader) {
+      siteHeader.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          isMobileNavigating = false;
+          closeOverlay();
+        });
       });
     }
   })();

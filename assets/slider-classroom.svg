@@ -10,10 +10,10 @@
     </linearGradient>
   </defs>
 
-  <!-- Card Background: Exact Website Background (#F6F4EF) -->
-  <rect width="600" height="600" rx="20" fill="#F6F4EF" />
-  <rect x="1" y="1" width="598" height="598" rx="19" stroke="#E5E0D8" stroke-width="1.5" />
-  <path d="M0 20 C0 9 9 0 20 0 L580 0 C591 0 600 9 600 20 L600 6 L0 6 Z" fill="#0284C7" />
+  <!-- Card Background: Pure White (#FFFFFF) -->
+  <rect width="600" height="600" rx="20" fill="#FFFFFF" />
+  <rect x="1" y="1" width="598" height="598" rx="19" stroke="#EDEAF7" stroke-width="1.5" />
+  <path d="M0 20 C0 9 9 0 20 0 L580 0 C591 0 600 9 600 20 L600 6 L0 6 Z" fill="#6C5CE7" />
 
   <!-- Header -->
   <g transform="translate(36, 32)">

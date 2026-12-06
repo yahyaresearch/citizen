@@ -81,8 +81,8 @@
   </style>
 
   <!-- CSS (Cache-busted) -->
-  <link rel="stylesheet" href="/css/style.css?v=6.0">
-  <link rel="stylesheet" href="/css/home.css?v=6.0">
+  <link rel="stylesheet" href="/css/style.css?v=7.0">
+  <link rel="stylesheet" href="/css/home.css?v=7.0">
 
   <!-- Structured Data JSON-LD (SEO, AEO & GEO Knowledge Graph) -->
   <script type="application/ld+json">
@@ -420,7 +420,7 @@
       </nav>
 
       <div class="header-cta">
-        <a href="contact.html" class="btn btn-primary btn-sm">Book a Demo</a>
+        <a href="https://wa.me/917204726501?text=Hello%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book a Demo</a>
         <!-- Hamburger -->
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileOverlay" aria-label="Open navigation menu">
           <span class="nav-bar"></span>
@@ -508,7 +508,6 @@
              preload="auto"
              poster="/public/videos/poster.webp"
              aria-hidden="true">
-        <source src="/public/videos/hero.webm" type="video/webm">
         <source src="/public/videos/hero.mp4" type="video/mp4">
       </video>
       <script>
@@ -524,15 +523,6 @@
             while (v.firstChild) v.removeChild(v.firstChild);
             v.removeAttribute('autoplay');
             v.style.display = 'none';
-            return;
-          }
-          if (window.innerWidth < 768) {
-            while (v.firstChild) v.removeChild(v.firstChild);
-            var s = document.createElement('source');
-            s.src = '/public/videos/hero-mobile.mp4';
-            s.type = 'video/mp4';
-            v.appendChild(s);
-            v.load();
           }
         })();
       </script>
@@ -554,26 +544,11 @@
           </h1>
 
           <p class="company-hero-subline hero-stagger hero-stagger-3">
-            Citizen Softwares builds SaaS Software products for Education, Real estate and Manufacturing industries, bringing them to businesses and institutions across India at prices that make sense.
+            Dependable SaaS products for education, real estate, and manufacturing across India &mdash; built for speed and fair pricing.
           </p>
 
-          <div class="hero-points-row hero-stagger hero-stagger-4" aria-label="Key highlights">
-            <span class="hero-point-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Schoolmate ERP &amp; App
-            </span>
-            <span class="hero-point-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Real Estate &amp; Manufacturing
-            </span>
-            <span class="hero-point-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              1,000+ Schools &bull; Pan-India
-            </span>
-          </div>
-
-          <div class="company-hero-actions hero-stagger hero-stagger-5">
-            <a href="contact.html" class="btn btn-primary hero-btn-primary">
+          <div class="company-hero-actions hero-stagger hero-stagger-4">
+            <a href="https://wa.me/917204726501?text=Hello%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn-primary">
               Book a Demo
             </a>
             <a href="products.html" class="btn hero-btn-secondary">
@@ -1180,7 +1155,10 @@
             <!-- 1. Eyebrow -> Schoolmate by Citizen Softwares -> Making schools ready for the future of learning -->
             <div class="sm-intro-block">
               <div class="sm-eyebrow">Introducing</div>
-              <h2 class="sm-brand-title">Schoolmate <span class="sm-brand-by">by Citizen Softwares</span></h2>
+              <h2 class="sm-brand-title">
+                <span class="sm-brand-name">Schoolmate</span>
+                <span class="sm-brand-by">by Citizen Softwares</span>
+              </h2>
               <p class="sm-section-headline" id="schoolmateHeading">
                 Making schools ready for the <em class="serif sm-serif-accent">future of learning
                   <svg class="sm-underline-svg" viewBox="0 0 320 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2016,90 +1994,88 @@
             </div><!-- /erp-mockup-scaler -->
           </div><!-- /erp-mockup-host -->
 
-          <!-- ERP Capabilities list below mockup -->
+          <!-- ERP Capabilities compact list below mockup -->
           <div class="erp-capabilities reveal">
             <div class="erp-cap-item">
               <span class="erp-cap-num">01</span>
               <div class="erp-cap-text">
-                <h4>Student Admissions &amp; Master Rolls</h4>
-                <p>Complete student registry, class &amp; section allocation, parent contacts, document archives, and photo ID card generator.</p>
+                <h4>Student Admissions &amp; Records</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">02</span>
               <div class="erp-cap-text">
-                <h4>Staff &amp; Faculty Management</h4>
-                <p>Teacher profiles, department rosters, daily attendance tracking, leave records, and role-based staff permissions.</p>
+                <h4>Teachers &amp; Staff Management</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">03</span>
               <div class="erp-cap-text">
-                <h4>Automated Attendance Tracking</h4>
-                <p>1-tap classroom roll-call with instant absent notifications to parents, monthly percentage rings, and official registers.</p>
+                <h4>Daily Student Attendance</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">04</span>
               <div class="erp-cap-text">
-                <h4>Conflict-Free Timetable Generation</h4>
-                <p>Intelligent bell-schedule automation ensuring zero teacher collisions or room clashes with instant proxy substitution.</p>
+                <h4>Easy Class Timetables</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">05</span>
               <div class="erp-cap-text">
-                <h4>Exams, Gradebook &amp; Board Marksheets</h4>
-                <p>Unit tests, term examinations, co-scholastic grading, and 1-click printable CBSE and State Board compliant report cards.</p>
+                <h4>Exams &amp; Report Cards</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">06</span>
               <div class="erp-cap-text">
-                <h4>Fees Collection &amp; Accounts Ledger</h4>
-                <p>Instant digital receipts, automated fee dues reminders, category fee structures, and transparent reconciliation ledger.</p>
+                <h4>Fee Collection &amp; Receipts</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">07</span>
               <div class="erp-cap-text">
-                <h4>School Bus Fleet &amp; Route Telemetry</h4>
-                <p>Bus route planning, student stop assignments, driver roster, vehicle maintenance tracking, and real-time GPS telemetry.</p>
+                <h4>Live School Bus Tracking</h4>
               </div>
             </div>
             <div class="erp-cap-item">
               <span class="erp-cap-num">08</span>
               <div class="erp-cap-text">
-                <h4>Multi-Branch Institutional Cloud Sync</h4>
-                <p>Centralised high-speed cloud sync enabling trustees and principals to monitor multiple campuses from a single login.</p>
+                <h4>Multi-Branch School Sync</h4>
               </div>
             </div>
           </div>
         </div><!-- /sm-erp-wrap -->
 
-        <!-- f) AFTER the ERP: 3-Slide Image Slider -->
+        <!-- f) AFTER the ERP: 3-Slide Showcase Visuals -->
         <div class="sm-slider-container" style="margin-top: clamp(48px, 7vw, 80px);">
           <div class="hero-slider-card" aria-label="Schoolmate product showcase slides">
             <div class="slider-inner" id="heroSlider">
               <!-- Slide 1: Parents -->
               <div class="slide-item active">
-                <img src="assets/slider-parents.svg" alt="Empowering parents, every day" width="600" height="600" loading="eager">
+                <span class="slide-live-pill"><span class="slide-live-dot green" aria-hidden="true"></span>Homework Updated &bull; 98% Attendance</span>
+                <img src="/assets/images/showcase-parents.jpg" alt="Empowering parents, every day" width="600" height="600" loading="eager">
                 <div class="slide-caption">
                   <div class="slide-title-text">Empowering parents, every day</div>
+                  <div class="slide-caption-text">Instant homework alerts, live attendance &amp; school notices</div>
                 </div>
               </div>
               <!-- Slide 2: Bus -->
               <div class="slide-item">
-                <img src="assets/slider-bus.svg" alt="Real-time school bus tracking" width="600" height="600" loading="lazy">
+                <span class="slide-live-pill"><span class="slide-live-dot" aria-hidden="true"></span>LIVE GPS &bull; Bus 03 &bull; 7 min away</span>
+                <img src="/assets/images/showcase-bus.jpg" alt="Real-time school bus tracking" width="600" height="600" loading="lazy">
                 <div class="slide-caption">
                   <div class="slide-title-text">Real-time school bus tracking</div>
+                  <div class="slide-caption-text">Live route tracking, stop proximity alerts &amp; driver contact</div>
                 </div>
               </div>
               <!-- Slide 3: Classroom / Video -->
               <div class="slide-item">
-                <img src="assets/slider-classroom.svg" alt="Future-ready video learning" width="600" height="600" loading="lazy">
+                <span class="slide-live-pill"><span class="slide-live-dot" aria-hidden="true"></span>Brain-Safe Feed &bull; Science &amp; Nature</span>
+                <img src="/assets/images/showcase-classroom.jpg" alt="Future-ready video learning" width="600" height="600" loading="lazy">
                 <div class="slide-caption">
                   <div class="slide-title-text">Future-ready video learning</div>
+                  <div class="slide-caption-text">Curated STEM &amp; nature videos designed for focused learning</div>
                 </div>
               </div>
               <!-- Progress bar -->
@@ -2371,7 +2347,7 @@
       </h2>
       <p>Book a free, no-obligation 30-minute live demo &mdash; we'll walk you through every feature.</p>
       <div class="cta-actions">
-        <a href="contact.html" class="btn-cta-primary">
+        <a href="https://wa.me/917204726501?text=Hello%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer" class="btn-cta-primary">
           Book a free demo
           <svg class="icon icon-sm"><use href="#icon-arrow-up-right"></use></svg>
         </a>
@@ -2437,7 +2413,7 @@
           <ul class="footer-nav-list">
             <li><a href="tel:+917204726501">+91 72047 26501</a></li>
             <li><a href="mailto:contact@citizensoftwares.com">contact@citizensoftwares.com</a></li>
-            <li><a href="contact.html">Request a Demo</a></li>
+            <li><a href="https://wa.me/917204726501?text=Hello%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer">Request a Demo</a></li>
             <li><a href="https://wa.me/917204726501?text=Hi%2C%20I%20want%20to%20know%20more%20about%20school%20software">WhatsApp Us</a></li>
           </ul>
         </div>
@@ -2483,7 +2459,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/js/main.js?v=4.0" defer></script>
-  <script src="/js/home.js?v=3.8" defer></script>
+  <script src="/js/main.js?v=5.0" defer></script>
+  <script src="/js/home.js?v=4.0" defer></script>
 </body>
 </html>
