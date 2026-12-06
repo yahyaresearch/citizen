@@ -70,6 +70,7 @@ body.home-page { padding-top: 0; }
   max-width: 860px;
   margin: 0 auto;
   padding: 0 var(--s3);
+  transform: translateY(-32px);
 }
 
 .hero-text-col {
@@ -1812,14 +1813,14 @@ body.home-page { padding-top: 0; }
   50% { transform: scale(1.35); opacity: 0.65; }
 }
 
-/* Slide caption scrim at bottom-left */
+/* Slide caption scrim at bottom-left — crisp black text on white/light scrim */
 .slide-caption {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   padding: var(--s4) var(--s3) var(--s3);
-  background: linear-gradient(to top, rgba(11,22,48,0.7) 0%, transparent 100%);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 68%, transparent 100%);
   z-index: 3;
 }
 
@@ -1828,7 +1829,7 @@ body.home-page { padding-top: 0; }
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: var(--ink-mute);
   margin-bottom: 4px;
   opacity: 0;
   transform: translateY(12px);
@@ -1838,8 +1839,8 @@ body.home-page { padding-top: 0; }
 .slide-title-text {
   font-family: var(--font-sans);
   font-size: 1.1rem;
-  font-weight: 600;
-  color: #fff;
+  font-weight: 700;
+  color: #0A0A0A;
   line-height: 1.2;
   opacity: 0;
   transform: translateY(12px);
@@ -1847,8 +1848,8 @@ body.home-page { padding-top: 0; }
 }
 
 .slide-caption-text {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.65);
+  font-size: 0.82rem;
+  color: #3F3F46;
   margin-top: 4px;
   opacity: 0;
   transform: translateY(12px);

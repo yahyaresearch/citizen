@@ -191,7 +191,7 @@
     const prevBtn      = wrapper.querySelector('.slider-arrow-prev');
     const nextBtn      = wrapper.querySelector('.slider-arrow-next');
     const progressWrap = wrapper.querySelector('.slider-progress-bar');
-    const DELAY        = 3200;
+    const DELAY        = 2200;
 
     if (!slides.length) return;
 
