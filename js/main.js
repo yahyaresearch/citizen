@@ -1,5 +1,5 @@
 /**
- * OpenSoftwares — Main JavaScript (js/main.js)
+ * Citizen Softwares — Main JavaScript (js/main.js)
  * Handles: Floating Pill Nav, Mobile Overlay Menu, Scroll Reveal (IntersectionObserver)
  */
 
@@ -214,7 +214,7 @@
   // =========================================================================
   const siteSplash = document.getElementById('siteSplash');
   if (siteSplash) {
-    const SPLASH_KEY = 'opensoftwares_splash_shown';
+    const SPLASH_KEY = 'citizensoftwaressplash_shown';
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (sessionStorage.getItem(SPLASH_KEY)) {
@@ -328,7 +328,7 @@
     if (!isHome) {
       // 1. Trap Back action on subpages so pressing Back directly lands on Home at the top
       try {
-        window.history.pushState({ opensoftwares_subpage: true }, document.title, window.location.href);
+        window.history.pushState({ citizensoftwaressubpage: true }, document.title, window.location.href);
       } catch (e) {}
 
       window.addEventListener('popstate', function () {

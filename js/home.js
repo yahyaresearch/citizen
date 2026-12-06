@@ -1,5 +1,5 @@
 /**
- * OpenSoftwares — Home & Products Page JavaScript (js/home.js)
+ * Citizen Softwares — Home & Products Page JavaScript (js/home.js)
  * High-performance, lean animations:
  * 1. Underline SVG Draw Animations (Hero + Schoolmate Section, unobserves after draw)
  * 2. Hero Phone & Laptop Looping Animation (SVG dashboard + realistic phone loop)
@@ -27,11 +27,11 @@
   // =========================================================================
   // Footnote Variable
   // =========================================================================
-  window.OPENSOFTWARES_CONFIG = window.OPENSOFTWARES_CONFIG || {};
-  window.OPENSOFTWARES_CONFIG.freeWebsiteFootnote = "Terms and conditions apply.";
+  window.citizensoftwaresCONFIG = window.citizensoftwaresCONFIG || {};
+  window.citizensoftwaresCONFIG.freeWebsiteFootnote = "Terms and conditions apply.";
   const offerFootnoteEl = document.getElementById('offerFootnoteText');
   if (offerFootnoteEl) {
-    offerFootnoteEl.textContent = window.OPENSOFTWARES_CONFIG.freeWebsiteFootnote;
+    offerFootnoteEl.textContent = window.citizensoftwaresCONFIG.freeWebsiteFootnote;
   }
 
   // =========================================================================

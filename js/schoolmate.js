@@ -1,5 +1,5 @@
 /**
- * OpenSoftwares — Schoolmate Product Page JavaScript (js/schoolmate.js)
+ * Citizen Softwares — Schoolmate Product Page JavaScript (js/schoolmate.js)
  * Implements accessible FAQ accordion and interactive product module highlights.
  */
 

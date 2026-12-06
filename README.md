@@ -1,7 +1,7 @@
-# OpenSoftwares — Official Website
+# Citizen Softwares — Official Website
 
-> **Domain:** [opensoftwares.in](https://opensoftwares.in)  
-> **Flagship Product:** Schoolmate by OpenSoftwares (Android App + Web ERP)
+> **Domain:** [citizensoftwares.com](https://citizensoftwares.com)  
+> **Flagship Product:** Schoolmate by Citizen Softwares (Android App + Web ERP)
 
 A production-ready, multi-page static website built with pure semantic **HTML5**, **CSS3**, and **vanilla JavaScript**. Engineered with zero external dependencies, no frameworks, and no build tools. Ready for zero-configuration instant deployment on **Vercel**.
 
@@ -9,9 +9,9 @@ A production-ready, multi-page static website built with pure semantic **HTML5**
 
 ## Overview
 
-OpenSoftwares is a group of companies managing software in the education, manufacturing, and real estate industries. This website showcases our primary live flagship product:
+Citizen Softwares is a group of companies managing software in the education, manufacturing, and real estate industries. This website showcases our primary live flagship product:
 
-- **Schoolmate by OpenSoftwares**:
+- **Schoolmate by Citizen Softwares**:
   - **Native Android App**: Real-time push alerts, attendance tracking, educational videos, homework, one-tap UPI fee receipts, and direct parent-teacher communication.
   - **Web ERP for Administration**: Staff management, daily attendance tracking, automated conflict-free timetable scheduling, CBSE/State report card generation, and multi-branch management.
   - **Live GPS Telemetry**: Real-time school bus tracking with route maps, speed monitoring, and arrival geofence alerts.
@@ -55,11 +55,11 @@ OpenSoftwares is a group of companies managing software in the education, manufa
 
 This repository is optimized for Vercel static hosting:
 
-1. Import this repository (`mdyahhya/opensoftwares`) into your **Vercel Dashboard**.
+1. Import this repository (`mdyahhya/citizensoftwares`) into your **Vercel Dashboard**.
 2. Framework Preset: **Other** (Pure HTML/CSS/JS).
 3. Root Directory: `./`
 4. Click **Deploy**.
-5. Connect your custom domain `opensoftwares.in` in Vercel Project Settings > Domains.
+5. Connect your custom domain `citizensoftwares.com` in Vercel Project Settings > Domains.
 
 ---
 
@@ -67,5 +67,5 @@ This repository is optimized for Vercel static hosting:
 
 - **Phone**: [+91 72047 26501](tel:+917204726501)
 - **WhatsApp**: [Chat with us](https://wa.me/917204726501?text=Hi%2C%20I%20want%20to%20know%20more%20about%20school%20software)
-- **Email**: [contact@opensoftwares.in](mailto:contact@opensoftwares.in)
-- **Copyright**: © OpenSoftwares. All rights reserved.
+- **Email**: [contact@citizensoftwares.com](mailto:contact@citizensoftwares.com)
+- **Copyright**: © Citizen Softwares. All rights reserved.
