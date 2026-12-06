@@ -225,25 +225,31 @@
     }
   }
 
-  // Keep hero background video live and looping continuously
+  // Pause hero background video when scrolled out of view or tab is hidden
   if (heroVideo && !window.__heroVideoSkipped) {
-    function ensureHeroVideoPlaying() {
-      if (!heroVideo || window.__heroVideoSkipped || document.hidden) return;
-      if (heroVideo.paused) {
+    let heroVisibleInViewport = true;
+
+    function syncHeroVideoPlayback() {
+      if (!heroVideo || window.__heroVideoSkipped) return;
+      if (heroVisibleInViewport && !document.hidden) {
         const p = heroVideo.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        heroVideo.pause();
       }
     }
 
-    heroVideo.addEventListener('canplay', ensureHeroVideoPlaying);
-    heroVideo.addEventListener('ended', () => {
-      heroVideo.currentTime = 0;
-      ensureHeroVideoPlaying();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) ensureHeroVideoPlaying();
-    });
-    ensureHeroVideoPlaying();
+    if ('IntersectionObserver' in window && heroSection) {
+      const heroVidObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          heroVisibleInViewport = entry.isIntersecting;
+          syncHeroVideoPlayback();
+        });
+      }, { threshold: 0.05 });
+      heroVidObserver.observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', syncHeroVideoPlayback);
   }
 
   if (siteSplash) {
