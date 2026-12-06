@@ -406,7 +406,7 @@
 
   function scaleErpMockup() {
     if (!erpScaler || !erpCanvas || !erpHost) return;
-    const containerWidth = erpHost.getBoundingClientRect().width;
+    const containerWidth = erpScaler.getBoundingClientRect().width;
     if (containerWidth <= 0) return;
     const scale = containerWidth / DESIGN_WIDTH;
     erpCanvas.style.transform = `scale(${scale})`;

@@ -210,15 +210,52 @@
   setInterval(updatePhoneClock, 30000);
 
   // =========================================================================
-  // 6. Loading Splash Screen (First visit per session)
+  // 6. Loading Splash Screen & Hero Video Readiness
   // =========================================================================
-  const siteSplash = document.getElementById('siteSplash');
+  const heroSection = document.getElementById('hero');
+  const heroVideo   = document.getElementById('heroBgVideo');
+  const siteSplash  = document.getElementById('siteSplash');
+
+  function revealHeroContent() {
+    if (heroSection && !heroSection.classList.contains('hero-visible')) {
+      requestAnimationFrame(() => heroSection.classList.add('hero-visible'));
+    }
+  }
+
+  // Pause hero background video when scrolled out of view or tab is hidden
+  if (heroVideo && !window.__heroVideoSkipped) {
+    let heroVisibleInViewport = true;
+
+    function syncHeroVideoPlayback() {
+      if (!heroVideo || window.__heroVideoSkipped) return;
+      if (heroVisibleInViewport && !document.hidden) {
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    }
+
+    if ('IntersectionObserver' in window && heroSection) {
+      const heroVidObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          heroVisibleInViewport = entry.isIntersecting;
+          syncHeroVideoPlayback();
+        });
+      }, { threshold: 0.05 });
+      heroVidObserver.observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', syncHeroVideoPlayback);
+  }
+
   if (siteSplash) {
     const SPLASH_KEY = 'citizensoftwaressplash_shown';
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (sessionStorage.getItem(SPLASH_KEY)) {
       siteSplash.remove();
+      revealHeroContent();
     } else {
       document.body.classList.add('splash-locked');
       let splashDismissed = false;
@@ -230,6 +267,7 @@
 
         siteSplash.classList.add('splash-dismissed');
         document.body.classList.remove('splash-locked');
+        revealHeroContent();
 
         setTimeout(() => {
           if (siteSplash.parentNode) siteSplash.parentNode.removeChild(siteSplash);
@@ -243,39 +281,42 @@
         }
       });
 
-      // Preload the 3 industry showcase images during splash animation so they are fully loaded before reveal
-      const industryImgs = ['/education.png', '/real_estate.png', '/manufacturing.jpg'];
-      const imgPreloadPromises = industryImgs.map(src => {
-        return new Promise(resolve => {
-          const img = new Image();
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
-          img.src = src;
-          if (img.complete) resolve();
-        });
-      });
-
-      const minAnimationTime = isReducedMotion ? 400 : 1700;
+      const minAnimationTime = isReducedMotion ? 250 : 750;
       const startTime = Date.now();
 
-      function scheduleDismiss() {
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, minAnimationTime - elapsed);
-        Promise.all([
-          new Promise(r => setTimeout(r, remaining)),
-          Promise.all(imgPreloadPromises)
-        ]).then(() => {
-          dismissSplash();
-        });
-      }
+      // Wait for hero video canplaythrough when active, capped at 4s fallback
+      const videoReadyPromise = (heroVideo && !window.__heroVideoSkipped)
+        ? new Promise((resolve) => {
+            if (heroVideo.readyState >= 4) {
+              resolve();
+              return;
+            }
+            const onReady = () => {
+              heroVideo.removeEventListener('canplaythrough', onReady);
+              heroVideo.removeEventListener('error', onReady);
+              resolve();
+            };
+            heroVideo.addEventListener('canplaythrough', onReady, { once: true });
+            heroVideo.addEventListener('error', onReady, { once: true });
+            setTimeout(onReady, 4000);
+          })
+        : Promise.resolve();
 
-      if (document.readyState === 'complete') {
-        scheduleDismiss();
-      } else {
-        window.addEventListener('load', scheduleDismiss);
-        setTimeout(dismissSplash, 2600);
-      }
+      const minDelayPromise = new Promise((resolve) => {
+        const remaining = Math.max(0, minAnimationTime - (Date.now() - startTime));
+        setTimeout(resolve, remaining);
+      });
+
+      // Never wait more than 4 seconds total
+      const maxFallbackTimer = setTimeout(dismissSplash, 4000);
+
+      Promise.all([videoReadyPromise, minDelayPromise]).then(() => {
+        clearTimeout(maxFallbackTimer);
+        dismissSplash();
+      });
     }
+  } else {
+    revealHeroContent();
   }
 
   // =========================================================================

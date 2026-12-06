@@ -20,9 +20,7 @@
   <meta name="application-name" content="Citizen Softwares Pvt. Ltd.">
   <meta name="apple-mobile-web-app-title" content="Citizen Softwares">
   <link rel="preload" href="/assets/brand/logo-transparent.png" as="image">
-  <link rel="preload" href="/education.png" as="image">
-  <link rel="preload" href="/real_estate.png" as="image">
-  <link rel="preload" href="/manufacturing.jpg" as="image">
+  <link rel="preload" href="/public/videos/poster.webp" as="image">
 
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
@@ -53,6 +51,7 @@
       display: flex; align-items: center; justify-content: center;
     }
     html.splash-skip .site-splash { display: none !important; }
+    .company-hero { min-height: 100vh; height: 100vh; }
     .nav-link { position: relative; overflow: hidden; display: inline-flex; }
     .nav-link .nav-text-back { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); opacity: 0; }
     .brand-logo-img { width: 36px; height: 36px; max-width: 36px; max-height: 36px; object-fit: contain; }
@@ -500,11 +499,53 @@
          2. HERO (Section B)
          ================================================================== -->
     <section class="company-hero" id="hero" aria-labelledby="companyHeroHeading">
-      <div class="container company-hero-container">
+      <video id="heroBgVideo"
+             class="hero-bg-video"
+             autoplay
+             muted
+             loop
+             playsinline
+             preload="auto"
+             poster="/public/videos/poster.webp"
+             aria-hidden="true">
+        <source src="/public/videos/hero.webm" type="video/webm">
+        <source src="/public/videos/hero.mp4" type="video/mp4">
+      </video>
+      <script>
+        (function () {
+          var v = document.getElementById('heroBgVideo');
+          if (!v) return;
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var saveData = conn && conn.saveData;
+          var slowConn = conn && conn.effectiveType && (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g');
+          if (reduced || saveData || slowConn) {
+            window.__heroVideoSkipped = true;
+            while (v.firstChild) v.removeChild(v.firstChild);
+            v.removeAttribute('autoplay');
+            v.style.display = 'none';
+            return;
+          }
+          if (window.innerWidth < 768) {
+            while (v.firstChild) v.removeChild(v.firstChild);
+            var s = document.createElement('source');
+            s.src = '/public/videos/hero-mobile.mp4';
+            s.type = 'video/mp4';
+            v.appendChild(s);
+            v.load();
+          }
+        })();
+      </script>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
 
-        <!-- Left Column: Heading, Supporting Line, Buttons -->
+      <div class="container company-hero-container">
         <div class="hero-text-col">
-          <h1 class="company-hero-title" id="companyHeroHeading">
+          <div class="hero-pill-badge hero-stagger hero-stagger-1">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            Citizen Softwares &bull; Enterprise Suite
+          </div>
+
+          <h1 class="company-hero-title hero-stagger hero-stagger-2" id="companyHeroHeading">
             We build <em class="serif hero-serif-accent">software products
               <svg class="hero-underline-svg" viewBox="0 0 320 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path class="hero-underline-path" d="M4 12 C80 4 200 2 316 10" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round"/>
@@ -512,24 +553,31 @@
             </em> for multiple industries and scale across India.
           </h1>
 
-          <p class="company-hero-subline">
+          <p class="company-hero-subline hero-stagger hero-stagger-3">
             Citizen Softwares builds SaaS Software products for Education, Real estate and Manufacturing industries, bringing them to businesses and institutions across India at prices that make sense.
           </p>
 
-          <div class="company-hero-actions">
-            <a href="#fields" class="btn btn-primary hero-btn-primary">
-              Explore our products
-              <svg class="icon icon-sm btn-arrow"><use href="#icon-arrow-up-right"></use></svg>
+          <div class="company-hero-actions hero-stagger hero-stagger-4">
+            <a href="contact.html" class="btn btn-primary hero-btn-primary">
+              Book a Demo
             </a>
-            <a href="contact.html" class="hero-link-underline">
-              Talk to us
+            <a href="#devices-showcase" class="hero-play-btn" aria-label="View interactive product preview">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>
+              </svg>
             </a>
           </div>
         </div>
+      </div><!-- /company-hero-container -->
+    </section>
 
-        <!-- Right Column: Phone and Laptop Illustration -->
-        <div class="hero-anim-col">
-          <div class="hero-devices-wrap" id="heroDevicesWrap" aria-label="Citizen Softwares software preview on laptop and phone">
+    <!-- ==================================================================
+         3. WHO WE ARE & THREE FIELDS (Side-by-Side on Desktop)
+         ================================================================== -->
+    <section class="section company-intro-section" id="who-we-are" aria-labelledby="introHeading">
+      <div class="container">
+        <div id="devices-showcase" style="scroll-margin-top: 96px;">
+          <div class="hero-devices-wrap devices-showcase-wrap reveal" id="heroDevicesWrap" aria-label="Citizen Softwares software preview on laptop and phone">
             <svg class="hero-devices-svg" id="heroDevicesSvg" viewBox="12 36 986 482" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
             <defs>
               <radialGradient id="hGroundGrad" cx="50%" cy="50%" r="50%">
@@ -976,16 +1024,8 @@
             </g><!-- /heroPhone -->
           </svg>
           </div><!-- /hero-devices-wrap -->
-        </div><!-- /hero-anim-col -->
+        </div>
 
-      </div><!-- /company-hero-container -->
-    </section>
-
-    <!-- ==================================================================
-         3. WHO WE ARE & THREE FIELDS (Side-by-Side on Desktop)
-         ================================================================== -->
-    <section class="section company-intro-section" id="who-we-are" aria-labelledby="introHeading">
-      <div class="container">
         <span class="section-label">Who we are</span>
         
         <div class="intro-fields-split">
@@ -1038,7 +1078,7 @@
               <!-- Education -->
               <a href="products.html#education" class="field-showcase-card reveal" role="listitem" aria-label="Education: School management software. Live now: Schoolmate">
                 <div class="field-showcase-media">
-                  <img src="/education.png" alt="Education software" class="field-showcase-img" width="320" height="320" decoding="async">
+                  <img loading="lazy" src="/education.png" alt="Education software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
                 <div class="field-showcase-meta">
                   <span class="field-showcase-title">Education</span>
@@ -1052,7 +1092,7 @@
               <!-- Real Estate -->
               <a href="products.html#real-estate" class="field-showcase-card reveal reveal-delay-1" role="listitem" aria-label="Real Estate software. Coming soon">
                 <div class="field-showcase-media">
-                  <img src="/real_estate.png" alt="Real Estate software" class="field-showcase-img" width="320" height="320" decoding="async">
+                  <img loading="lazy" src="/real_estate.png" alt="Real Estate software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
                 <div class="field-showcase-meta">
                   <span class="field-showcase-title">Real Estate</span>
@@ -1063,7 +1103,7 @@
               <!-- Manufacturing -->
               <a href="products.html#manufacturing" class="field-showcase-card reveal reveal-delay-2" role="listitem" aria-label="Manufacturing software. Coming soon">
                 <div class="field-showcase-media">
-                  <img src="/manufacturing.jpg" alt="Manufacturing software" class="field-showcase-img" width="320" height="320" decoding="async">
+                  <img loading="lazy" src="/manufacturing.jpg" alt="Manufacturing software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
                 <div class="field-showcase-meta">
                   <span class="field-showcase-title">Manufacturing</span>
@@ -1651,7 +1691,7 @@
                   <!-- Sidebar -->
                   <nav class="erp-sidebar" aria-label="ERP Modules">
                     <div class="erp-sidebar-logo">
-                      <img src="/assets/brand/logo-transparent.png" 
+                      <img loading="lazy" decoding="async" src="/assets/brand/logo-transparent.png" 
                            srcset="/assets/brand/logo-transparent-32.png 1x, /assets/brand/logo-transparent-72.png 2x" 
                            width="26" height="26" 
                            alt="Citizen Softwares Pvt. Ltd. logo" 
@@ -2277,7 +2317,7 @@
          ================================================================== -->
     <section class="cta-band" aria-labelledby="ctaHeading">
       <div class="cta-logo-wrap">
-        <img src="/assets/brand/logo-transparent.png" 
+        <img loading="lazy" decoding="async" src="/assets/brand/logo-transparent.png" 
              srcset="/assets/brand/logo-transparent-48.png 1x, /assets/brand/logo-transparent-72.png 2x" 
              width="48" height="48" 
              alt="Citizen Softwares Pvt. Ltd. logo" 
@@ -2309,7 +2349,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="brand-link brand-link-light" aria-label="Citizen Softwares Pvt. Ltd. Homepage">
-            <img src="/assets/brand/logo-transparent.png" 
+            <img loading="lazy" decoding="async" src="/assets/brand/logo-transparent.png" 
                  srcset="/assets/brand/logo-transparent-36.png 1x, /assets/brand/logo-transparent-72.png 2x" 
                  width="36" height="36" 
                  alt="Citizen Softwares Pvt. Ltd. logo" 
@@ -2400,7 +2440,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/js/main.js?v=3.9" defer></script>
-  <script src="/js/home.js?v=3.7" defer></script>
+  <script src="/js/main.js?v=4.0" defer></script>
+  <script src="/js/home.js?v=3.8" defer></script>
 </body>
 </html>

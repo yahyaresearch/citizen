@@ -14,30 +14,37 @@
   --bg-lavender: #E9E4FF;
   --bg-pink:     #FFE4F1;
   --accent:      #6C5CE7;
-  --accent-soft: color-mix(in srgb, var(--accent) 7%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
   --border-soft: #EDEAF7;
 
-  /* Soft Diffused Corner & Edge Background Shading (~25-30% coverage, smooth fade to white) */
+  /* Soft Diffused Corner & Edge Background Shading (~35-40% coverage, smooth fade to white) */
   --shade-top-right:
-    radial-gradient(ellipse 52% 48% at 92% 8%, var(--bg-lavender) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 36% at 78% 22%, var(--bg-pink) 0%, transparent 68%),
-    radial-gradient(ellipse 34% 30% at 96% 2%, var(--accent-soft) 0%, transparent 65%);
+    radial-gradient(ellipse 64% 58% at 92% 10%, var(--bg-lavender) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 46% at 76% 24%, var(--bg-pink) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 38% at 96% 4%, var(--accent-soft) 0%, transparent 68%);
   --shade-left-edge:
-    radial-gradient(ellipse 48% 54% at 4% 42%, var(--bg-lavender) 0%, transparent 72%),
-    radial-gradient(ellipse 38% 42% at 14% 66%, var(--bg-pink) 0%, transparent 70%),
-    radial-gradient(ellipse 32% 36% at 0% 28%, var(--accent-soft) 0%, transparent 65%);
+    radial-gradient(ellipse 62% 66% at 4% 40%, var(--bg-lavender) 0%, transparent 74%),
+    radial-gradient(ellipse 50% 52% at 16% 70%, var(--bg-pink) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 44% at 0% 22%, var(--accent-soft) 0%, transparent 68%);
   --shade-bottom-right:
-    radial-gradient(ellipse 50% 48% at 94% 92%, var(--bg-pink) 0%, transparent 72%),
-    radial-gradient(ellipse 44% 40% at 76% 86%, var(--bg-lavender) 0%, transparent 70%),
-    radial-gradient(ellipse 34% 32% at 98% 96%, var(--accent-soft) 0%, transparent 65%);
+    radial-gradient(ellipse 62% 58% at 94% 90%, var(--bg-pink) 0%, transparent 74%),
+    radial-gradient(ellipse 54% 48% at 74% 84%, var(--bg-lavender) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 40% at 98% 96%, var(--accent-soft) 0%, transparent 68%);
   --shade-top-left:
-    radial-gradient(ellipse 48% 46% at 6% 10%, var(--bg-pink) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 38% at 22% 20%, var(--bg-lavender) 0%, transparent 68%),
-    radial-gradient(ellipse 32% 30% at 2% 4%, var(--accent-soft) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 56% at 6% 10%, var(--bg-pink) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 24% 24%, var(--bg-lavender) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 38% at 2% 4%, var(--accent-soft) 0%, transparent 68%);
   --shade-bottom-left:
-    radial-gradient(ellipse 48% 46% at 6% 90%, var(--bg-lavender) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 38% at 22% 82%, var(--bg-pink) 0%, transparent 68%),
-    radial-gradient(ellipse 32% 30% at 2% 96%, var(--accent-soft) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 56% at 6% 90%, var(--bg-lavender) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 48% at 24% 80%, var(--bg-pink) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 38% at 2% 96%, var(--accent-soft) 0%, transparent 68%);
+  --shade-right-mid:
+    radial-gradient(ellipse 58% 62% at 96% 48%, var(--bg-pink) 0%, transparent 74%),
+    radial-gradient(ellipse 48% 52% at 84% 22%, var(--bg-lavender) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 42% at 98% 64%, var(--accent-soft) 0%, transparent 68%);
+  --shade-card-wash:
+    radial-gradient(ellipse 75% 70% at 30% 25%, color-mix(in srgb, var(--bg-lavender) 70%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 65% at 75% 75%, color-mix(in srgb, var(--bg-pink) 70%, transparent) 0%, transparent 72%);
 
   /* Core Palette (Pure White + Black + Subtle Accent) */
   --paper:       #FFFFFF;
@@ -119,7 +126,7 @@ button:focus-visible, a:focus-visible {
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -134,7 +141,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   /* Safe area for floating buttons */
   padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 }
@@ -892,6 +899,8 @@ em.serif {
    12. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
+  position: relative;
+  z-index: 2;
   background-color: #FFFFFF;
   background-image: var(--shade-bottom-right);
   border-top: 1px solid var(--border-soft);

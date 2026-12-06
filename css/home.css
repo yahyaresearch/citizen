@@ -13,62 +13,115 @@ body.home-page { padding-top: 0; }
    A. COMPANY HERO SECTION (Section B)
    ------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------
-   A. COMPANY HERO SECTION (Two-column on Desktop 1024px+, Mobile animation first)
+   A. COMPANY HERO SECTION (100vh Sticky Video Hero, Centered Content)
    ------------------------------------------------------------------------- */
 .company-hero {
-  position: relative;
-  padding-top: calc(var(--header-h) + clamp(24px, 3vw, 40px));
-  padding-bottom: clamp(36px, 5vw, 64px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--header-h);
+  padding-bottom: clamp(24px, 5vh, 56px);
   overflow: hidden;
   background-color: #FFFFFF;
-  background-image: var(--shade-top-right);
+  background-image: url('/public/videos/poster.jpg');
+  background-image: image-set(
+    url('/public/videos/poster.webp') type('image/webp'),
+    url('/public/videos/poster.jpg') type('image/jpeg')
+  );
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle 15-20% white veil to keep dark text readable without hiding landscape */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .company-hero-container {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 1200px;
+  justify-content: center;
+  text-align: center;
+  max-width: 860px;
   margin: 0 auto;
   padding: 0 var(--s3);
 }
 
-.hero-anim-col {
-  width: 100%;
-  order: -1;
-}
-
 .hero-text-col {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  order: 1;
 }
 
-/* Devices Illustration Wrap (devices stay still) */
-.hero-devices-wrap {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto clamp(20px, 3.5vw, 32px);
-  position: relative;
-  contain: layout paint;
+/* Small Pill Badge */
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: clamp(16px, 2.2vh, 22px);
+  box-shadow: 0 2px 10px rgba(10, 10, 10, 0.04);
 }
 
-.hero-devices-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
+.hero-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
-/* Heading: clamp(2.4rem, 4.6vw, 4.5rem) */
+/* Heading: Display size with existing serif italic accent word */
 .company-hero-title {
   font-family: var(--font-sans);
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-size: clamp(2.15rem, 5vw, 4.15rem);
   font-weight: 600;
   letter-spacing: -0.038em;
-  line-height: 1.08;
-  color: var(--ink);
-  margin: 0 auto clamp(14px, 2vw, 20px);
+  line-height: 1.07;
+  color: #0A0A0A;
+  margin: 0 auto clamp(14px, 2vh, 20px);
+  max-width: 18ch;
+  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.9);
 }
 
 .hero-serif-accent {
@@ -77,7 +130,7 @@ body.home-page { padding-top: 0; }
   font-size: 1.08em;
   position: relative;
   white-space: nowrap;
-  color: var(--ink);
+  color: #0A0A0A;
 }
 
 .company-hero-title .hero-underline-svg {
@@ -90,7 +143,7 @@ body.home-page { padding-top: 0; }
 }
 
 .hero-underline-path {
-  stroke: var(--saffron);
+  stroke: var(--accent);
   stroke-width: 3;
   fill: none;
   stroke-linecap: round;
@@ -105,87 +158,106 @@ body.home-page { padding-top: 0; }
 
 /* Supporting Line */
 .company-hero-subline {
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  color: var(--ink-soft);
-  line-height: 1.55;
+  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+  color: #2E2E34;
+  line-height: 1.58;
   max-width: 54ch;
-  margin: 0 auto clamp(20px, 3vw, 28px);
+  margin: 0 auto clamp(22px, 3vh, 30px);
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95);
 }
 
-/* Actions */
+/* Actions: Black rounded-full "Book a Demo" + Small circular play icon button */
 .company-hero-actions {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s4);
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .hero-btn-primary {
-  padding: 13px 28px;
-  font-size: 0.98rem;
+  padding: 0 28px;
+  height: 48px;
+  font-size: 0.95rem;
   font-weight: 600;
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  border-color: #0A0A0A;
+  border-radius: 999px;
 }
 
-.hero-link-underline {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color var(--dur-fast);
+.hero-play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-soft);
+  color: #0A0A0A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+  box-shadow: 0 2px 10px rgba(10, 10, 10, 0.06);
 }
 
-.hero-link-underline:hover {
-  color: var(--saffron);
+.hero-play-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* Desktop Two-Column Layout (1024px and up): max height ~720px */
-@media (min-width: 1024px) {
-  .company-hero {
-    min-height: 560px;
-    max-height: 720px;
-    display: flex;
-    align-items: center;
-    padding-top: calc(var(--header-h) + 12px);
-    padding-bottom: 24px;
-  }
+.hero-play-btn svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
 
-  .company-hero-container {
-    display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    align-items: center;
-    gap: clamp(32px, 4vw, 56px);
-    width: 100%;
-  }
+/* Hero Staggered Fade-Up Animation (0.1s intervals, 0.55s duration) */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.company-hero.hero-visible .hero-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+.company-hero.hero-visible .hero-stagger-1 { transition-delay: 0.05s; }
+.company-hero.hero-visible .hero-stagger-2 { transition-delay: 0.15s; }
+.company-hero.hero-visible .hero-stagger-3 { transition-delay: 0.25s; }
+.company-hero.hero-visible .hero-stagger-4 { transition-delay: 0.35s; }
 
-  .hero-text-col {
-    order: 1;
-    text-align: left;
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
+}
 
-  .hero-anim-col {
-    order: 2;
-  }
+/* Devices Showcase Wrap (in Section 2 over soft colour wash) */
+.hero-devices-wrap,
+.devices-showcase-wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto clamp(40px, 6vw, 68px);
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 24px;
+  background-color: #FFFFFF;
+  background-image: var(--shade-card-wash);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  contain: layout paint;
+}
 
-  .hero-devices-wrap {
-    max-width: 600px;
-    margin: 0 0 0 auto;
-  }
-
-  .company-hero-title {
-    font-size: clamp(2.4rem, 4.6vw, 4.5rem);
-    margin: 0 0 clamp(16px, 2vw, 22px) 0;
-  }
-
-  .company-hero-subline {
-    margin: 0 0 clamp(24px, 2.5vw, 32px) 0;
-  }
-
-  .company-hero-actions {
-    justify-content: flex-start;
-  }
+.hero-devices-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
 }
 
 /* =========================================================================
@@ -305,9 +377,14 @@ body.home-page { padding-top: 0; }
    2. COMPANY INTRODUCTION (Section C)
    ========================================================================= */
 .company-intro-section {
-  padding-top: clamp(88px, 10vw, 124px);
+  position: relative;
+  z-index: 2;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  padding-top: clamp(72px, 9vw, 112px);
   padding-bottom: clamp(60px, 9vw, 110px);
   border-top: 1px solid var(--border-soft);
+  box-shadow: 0 -10px 36px rgba(10, 10, 10, 0.05);
   background-color: #FFFFFF;
   background-image: var(--shade-left-edge);
 }
@@ -1374,11 +1451,13 @@ body.home-page { padding-top: 0; }
    5. SCHOOLMATE SECTION (Section F)
    ========================================================================= */
 .schoolmate-section {
+  position: relative;
+  z-index: 2;
   padding-top: clamp(88px, 10vw, 124px);
   padding-bottom: clamp(60px, 8vw, 100px);
   border-top: 1px solid var(--border-soft);
   background-color: #FFFFFF;
-  background-image: var(--shade-bottom-right);
+  background-image: var(--shade-right-mid);
 }
 
 .sm-trust-line {
@@ -1805,6 +1884,8 @@ body.home-page { padding-top: 0; }
    B. APP SHOWCASE SECTION
    ------------------------------------------------------------------------- */
 .app-section {
+  position: relative;
+  z-index: 2;
   background-color: #FFFFFF;
   background-image: var(--shade-top-left);
   overflow: hidden;
@@ -2578,8 +2659,10 @@ body.home-page { padding-top: 0; }
    C. ERP SECTION
    ------------------------------------------------------------------------- */
 .erp-section {
+  position: relative;
+  z-index: 2;
   background-color: #FFFFFF;
-  background-image: var(--shade-top-right);
+  background-image: var(--shade-bottom-left);
   border-top: 1px solid var(--border-soft);
   color: var(--ink);
   padding-top: clamp(72px, 8vw, 110px);
@@ -3090,7 +3173,7 @@ body.home-page { padding-top: 0; }
 /* -------------------------------------------------------------------------
    D. STATS SECTION
    ------------------------------------------------------------------------- */
-.stats-section { background-color: #FFFFFF; background-image: var(--shade-left-edge); }
+.stats-section { position: relative; z-index: 2; background-color: #FFFFFF; background-image: var(--shade-left-edge); }
 
 .stats-row {
   display: flex;
@@ -3149,7 +3232,7 @@ body.home-page { padding-top: 0; }
 /* -------------------------------------------------------------------------
    E. TESTIMONIALS
    ------------------------------------------------------------------------- */
-.testimonials-section { background-color: #FFFFFF; background-image: var(--shade-bottom-left); border-top: 1px solid var(--border-soft); }
+.testimonials-section { position: relative; z-index: 2; background-color: #FFFFFF; background-image: var(--shade-bottom-right); border-top: 1px solid var(--border-soft); }
 
 .testimonial-list {
   display: flex;
@@ -3206,14 +3289,56 @@ body.home-page { padding-top: 0; }
 /* -------------------------------------------------------------------------
    F. GROUP OF COMPANIES SECTION
    ------------------------------------------------------------------------- */
-.group-section { background-color: #FFFFFF; background-image: var(--shade-bottom-right); }
+.group-section { position: relative; z-index: 2; background-color: #FFFFFF; background-image: var(--shade-bottom-right); }
+
+/* Soft matte colour washes behind cards and mockups + z-index stacking above sticky hero */
+.presence-section,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.field-showcase-media {
+  background-color: #FFFFFF;
+  background-image: var(--shade-card-wash);
+}
+
+.sm-prod-card {
+  background-color: #FFFFFF;
+  background-image: var(--shade-card-wash);
+}
+
+.app-phone-col,
+.erp-mockup-host,
+.sm-slider-container .hero-slider-card {
+  position: relative;
+}
+
+.app-phone-col {
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 28px;
+  background-image: var(--shade-card-wash);
+}
+
+.erp-mockup-host {
+  padding: clamp(10px, 1.8vw, 20px);
+  border-radius: 22px;
+  background-image: var(--shade-card-wash);
+}
+
+.presence-card {
+  background-color: #FFFFFF;
+  background-image: linear-gradient(160deg, #FFFFFF 55%, color-mix(in srgb, var(--bg-lavender) 45%, transparent) 100%);
+}
 
 /* -------------------------------------------------------------------------
    G. FINAL CTA BAND
    ------------------------------------------------------------------------- */
 .cta-band {
+  position: relative;
+  z-index: 2;
   background-color: #FFFFFF;
-  background-image: var(--shade-bottom-right);
+  background-image: var(--shade-top-left);
   border-top: 1px solid var(--border-soft);
   color: var(--ink);
   text-align: center;
