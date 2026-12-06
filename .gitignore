@@ -15,3 +15,7 @@ Thumbs.db
 node_modules/
 scratch/
 
+# Raw source video assets
+source/
+backgroundvideo.mp4
+
