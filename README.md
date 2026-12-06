@@ -55,7 +55,7 @@ Citizen Softwares is a group of companies managing software in the education, ma
 
 This repository is optimized for Vercel static hosting:
 
-1. Import this repository (`mdyahhya/citizensoftwares`) into your **Vercel Dashboard**.
+1. Import this repository (`yahyaresearch/citizen`) into your **Vercel Dashboard**.
 2. Framework Preset: **Other** (Pure HTML/CSS/JS).
 3. Root Directory: `./`
 4. Click **Deploy**.

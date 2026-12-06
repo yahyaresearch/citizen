@@ -1209,7 +1209,8 @@ body.splash-locked {
   align-items: baseline;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-size: clamp(1.75rem, 5vw, 3.1rem);
+  white-space: nowrap;
   letter-spacing: -0.03em;
   color: var(--ink);
   user-select: none;
