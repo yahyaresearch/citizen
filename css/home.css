@@ -162,6 +162,33 @@ body.home-page { padding-top: 0; }
   text-shadow: 0 1px 12px rgba(255, 255, 255, 0.92);
 }
 
+/* Trust line directly above Hero CTAs */
+.hero-trust-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid var(--border-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #0A0A0A;
+  margin: 0 auto 14px;
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.04);
+}
+
+.hero-trust-note::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
 /* Actions: Black rounded-full "Book a Demo" + Small circular play icon button */
 .company-hero-actions {
   display: inline-flex;
@@ -289,9 +316,15 @@ body.home-page { padding-top: 0; }
 @media (max-width: 640px) {
   .company-hero {
     min-height: 100svh;
-    height: auto;
-    padding-top: calc(var(--header-h) + 28px);
-    padding-bottom: 44px;
+    height: 100svh;
+    align-items: stretch;
+    padding-top: calc(var(--header-h) + 26px);
+    padding-bottom: clamp(28px, 5.5vh, 46px);
+  }
+  .company-hero-container,
+  .hero-text-col {
+    height: 100%;
+    justify-content: flex-start;
   }
   .company-hero-title {
     font-size: clamp(1.85rem, 7vw, 2.5rem);
@@ -300,6 +333,14 @@ body.home-page { padding-top: 0; }
     font-size: 0.86rem;
     max-width: 38ch;
     margin-bottom: 18px;
+  }
+  .hero-trust-note {
+    margin-top: auto;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+  }
+  .company-hero-actions {
+    margin-bottom: 4px;
   }
   .hero-btn-primary,
   .hero-btn-secondary {
