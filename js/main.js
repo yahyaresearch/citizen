@@ -374,5 +374,47 @@
     }
   })();
 
+  // =========================================================================
+  // 9. Office Phone Number Copy-to-Clipboard
+  // =========================================================================
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-copy-number]');
+    if (!btn) return;
+    const textToCopy = btn.getAttribute('data-copy-number');
+    if (!textToCopy) return;
+
+    function markCopied() {
+      const label = btn.querySelector('.copy-label');
+      const prevText = label ? label.textContent : 'Copy';
+      btn.classList.add('copied');
+      if (label) label.textContent = 'Copied';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (label) label.textContent = prevText;
+      }, 1800);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(textToCopy).then(markCopied).catch(() => fallbackCopy());
+    } else {
+      fallbackCopy();
+    }
+
+    function fallbackCopy() {
+      const ta = document.createElement('textarea');
+      ta.value = textToCopy;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        markCopied();
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  });
+
 })();
 

@@ -2210,6 +2210,108 @@ body.splash-locked {
   border-top: 1px solid var(--line);
 }
 
+.office-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.office-number-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #F8F7FC;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.office-number-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  user-select: all;
+}
+
+.office-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), color var(--dur-fast), background var(--dur-fast);
+}
+
+.office-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.office-copy-btn.copied {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+
+.office-copy-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.office-action-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.office-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  text-decoration: none;
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast), opacity var(--dur-fast);
+}
+
+.office-icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(10, 10, 10, 0.12);
+}
+
+.office-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.office-icon-call {
+  background: #0A0A0A;
+  border-color: #0A0A0A;
+  color: #FFFFFF;
+}
+
+.office-icon-wa {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+}
+
 .presence-link {
   display: inline-flex;
   align-items: center;
