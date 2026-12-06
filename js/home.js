@@ -191,7 +191,7 @@
     const prevBtn      = wrapper.querySelector('.slider-arrow-prev');
     const nextBtn      = wrapper.querySelector('.slider-arrow-next');
     const progressWrap = wrapper.querySelector('.slider-progress-bar');
-    const DELAY        = 3200;
+    const DELAY        = 2200;
 
     if (!slides.length) return;
 
@@ -204,6 +204,7 @@
       slides.forEach((_, i) => {
         const seg = document.createElement('div');
         seg.className = 'slider-progress-segment';
+        seg.style.setProperty('--slide-duration', DELAY + 'ms');
         if (i === 0) seg.classList.add('filling');
         progressWrap.appendChild(seg);
       });
@@ -283,6 +284,8 @@
     });
 
     showSlide(0);
+    isSliderInView = true;
+    startSliderAuto();
 
     if ('IntersectionObserver' in window) {
       const sliderObs = new IntersectionObserver((entries) => {
@@ -294,11 +297,8 @@
             stopSliderAuto();
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.05 });
       sliderObs.observe(wrapper);
-    } else {
-      isSliderInView = true;
-      startSliderAuto();
     }
   }
 

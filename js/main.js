@@ -225,31 +225,31 @@
     }
   }
 
-  // Pause hero background video when scrolled out of view or tab is hidden
+  // Keep hero background video live continuously without stalling
   if (heroVideo && !window.__heroVideoSkipped) {
-    let heroVisibleInViewport = true;
-
-    function syncHeroVideoPlayback() {
-      if (!heroVideo || window.__heroVideoSkipped) return;
-      if (heroVisibleInViewport && !document.hidden) {
+    function ensureHeroVideoPlaying() {
+      if (!heroVideo || window.__heroVideoSkipped || document.hidden) return;
+      if (heroVideo.paused || heroVideo.ended) {
         const p = heroVideo.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
-      } else {
-        heroVideo.pause();
       }
     }
 
-    if ('IntersectionObserver' in window && heroSection) {
-      const heroVidObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          heroVisibleInViewport = entry.isIntersecting;
-          syncHeroVideoPlayback();
-        });
-      }, { threshold: 0.05 });
-      heroVidObserver.observe(heroSection);
-    }
-
-    document.addEventListener('visibilitychange', syncHeroVideoPlayback);
+    heroVideo.addEventListener('loadeddata', ensureHeroVideoPlaying);
+    heroVideo.addEventListener('canplay', ensureHeroVideoPlaying);
+    heroVideo.addEventListener('ended', () => {
+      heroVideo.currentTime = 0;
+      ensureHeroVideoPlaying();
+    });
+    heroVideo.addEventListener('pause', () => {
+      if (!document.hidden && !window.__heroVideoSkipped) {
+        requestAnimationFrame(ensureHeroVideoPlaying);
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureHeroVideoPlaying();
+    });
+    ensureHeroVideoPlaying();
   }
 
   if (siteSplash) {
