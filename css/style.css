@@ -494,8 +494,8 @@ em.serif {
 }
 
 .brand-wordmark {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-block;
+  white-space: nowrap;
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 600;
   font-size: 1.25rem;
@@ -514,24 +514,14 @@ em.serif {
   letter-spacing: inherit;
 }
 
-.brand-legal {
-  font-size: 0.85em;
-  font-weight: 600;
-  color: var(--midnight);
-  margin-left: 5px;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
 .brand-dot {
   display: inline-block;
   width: 5px;
   height: 5px;
   background-color: var(--saffron);
   border-radius: 50%;
-  margin-left: 2px;
-  align-self: baseline;
-  margin-bottom: 2px;
+  margin-left: 3px;
+  vertical-align: baseline;
 }
 
 .brand-link-light .brand-wordmark { color: var(--ink); }
@@ -921,7 +911,7 @@ em.serif {
 }
 
 .footer-brand .brand-link { margin-bottom: var(--s3); display: inline-flex; }
-.footer-brand .brand-wordmark { color: var(--ink); display: inline-flex; }
+.footer-brand .brand-wordmark { color: var(--ink); display: inline-block; white-space: nowrap; }
 .footer-brand .brand-logo-darkmode { filter: none !important; }
 .footer-brand .brand-cap { color: var(--ink); }
 .footer-brand .brand-dot { background-color: var(--saffron); }
