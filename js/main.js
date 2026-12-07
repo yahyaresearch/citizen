@@ -416,73 +416,39 @@
   });
 
   // =========================================================================
-  // 10. Global Visitor Analytics (Supabase — runs once per visitor session)
+  // 10. Global Visitor & Click Analytics (Supabase RPC single-row counters)
   // =========================================================================
-  (async function () {
-    const TRACK_KEY = 'cs_visit_tracked';
-    try {
-      if (window.sessionStorage && sessionStorage.getItem(TRACK_KEY)) return;
-      if (window.sessionStorage) sessionStorage.setItem(TRACK_KEY, '1');
-    } catch (_) {}
-
+  (function initCitizenAnalytics() {
     const SUPABASE_URL = 'https://jjraluhoybumzpdikark.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcmFsdWhveWJ1bXpwZGlrYXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzOTMxODMsImV4cCI6MjA5Nzk2OTE4M30.N1_17ZWppfiHlyhZUjkmvoYf98_1qyiAWJ5uEihQx2M';
 
-    const ua = navigator.userAgent || '';
-    const ref = document.referrer || '';
-
-    // 1. Traffic Source detection
-    function getTrafficSource(r) {
-      if (!r) return 'Direct';
-      const lower = r.toLowerCase();
-      if (lower.includes('google.')) return 'Google Search';
-      if (lower.includes('instagram.com') || lower.includes('l.instagram.com')) return 'Instagram';
-      if (lower.includes('whatsapp.com') || lower.includes('wa.me')) return 'WhatsApp';
-      if (lower.includes('facebook.com') || lower.includes('fb.com') || lower.includes('l.facebook.com')) return 'Facebook';
-      if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'YouTube';
-      if (lower.includes('linkedin.com')) return 'LinkedIn';
-      if (lower.includes('bing.com')) return 'Bing Search';
-      try { return new URL(r).hostname; } catch { return 'Other'; }
+    /**
+     * Invoke a Supabase single-row analytics counter RPC.
+     * Uses keepalive so click beacons complete across page navigations.
+     */
+    function callCitizenRpc(rpcName) {
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: '{}',
+        keepalive: true
+      }).catch(() => {});
     }
 
-    // 2. Device, Browser & OS detection
-    const deviceType = /iPad|Tablet/i.test(ua) ? 'Tablet' : (/Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop');
-    const browser = /Edg/i.test(ua) ? 'Edge' : (/Chrome|CriOS/i.test(ua) ? 'Chrome' : (/Safari/i.test(ua) ? 'Safari' : (/Firefox|FxiOS/i.test(ua) ? 'Firefox' : 'Other')));
-    const os = /Android/i.test(ua) ? 'Android' : (/iPhone|iPad|iPod/i.test(ua) ? 'iOS' : (/Windows/i.test(ua) ? 'Windows' : (/Mac OS X|Macintosh/i.test(ua) ? 'macOS' : (/Linux/i.test(ua) ? 'Linux' : 'Other'))));
+    // Track page visit once on page load
+    callCitizenRpc('increment_citizen_visit');
 
-    // 3. Location lookup (Country, State, City - no ISP)
-    let country = null, state = null, city = null;
-    try {
-      const geoRes = await fetch('https://ipapi.co/json/');
-      if (geoRes.ok) {
-        const geo = await geoRes.json();
-        country = geo.country_name || null;
-        state = geo.region || null;
-        city = geo.city || null;
-      }
-    } catch (_) {}
-
-    // 4. Save to Supabase
-    fetch(`${SUPABASE_URL}/rest/v1/citizen_softwares`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        site_name: 'citizensoftwares.com',
-        traffic_source: getTrafficSource(ref),
-        referrer_url: ref || null,
-        device_type: deviceType,
-        browser: browser,
-        os: os,
-        country: country,
-        state: state,
-        city: city
-      })
-    }).catch(() => {});
+    // Track clicks on main CTAs, buttons, and links
+    document.addEventListener('click', function (e) {
+      const origin = e.target instanceof Element ? e.target : (e.target && e.target.parentElement);
+      const target = origin && origin.closest('a[href], button, [role="button"]');
+      if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+      callCitizenRpc('increment_citizen_click');
+    }, { passive: true });
   })();
 
 })();
