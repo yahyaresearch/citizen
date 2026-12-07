@@ -1,5 +1,5 @@
 /**
- * Citizen Softwares — Service Worker Auto-Purge
+ * Citizen Software — Service Worker Auto-Purge
  * Automatically clears all browser caches and unregisters to guarantee
  * that every change pushed to GitHub/Vercel updates instantly on the live site.
  */

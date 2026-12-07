@@ -1,7 +1,7 @@
-# Citizen Softwares — Official Website
+# Citizen Software — Official Website
 
 > **Domain:** [citizensoftwares.com](https://citizensoftwares.com)  
-> **Flagship Product:** Schoolmate by Citizen Softwares (Android App + Web ERP)
+> **Flagship Product:** Schoolmate by Citizen Software (Android App + Web ERP)
 
 A production-ready, multi-page static website built with pure semantic **HTML5**, **CSS3**, and **vanilla JavaScript**. Engineered with zero external dependencies, no frameworks, and no build tools. Ready for zero-configuration instant deployment on **Vercel**.
 
@@ -9,9 +9,9 @@ A production-ready, multi-page static website built with pure semantic **HTML5**
 
 ## Overview
 
-Citizen Softwares is a group of companies managing software in the education, manufacturing, and real estate industries. This website showcases our primary live flagship product:
+Citizen Software builds enterprise software in the education, manufacturing, and construction & engineering industries. This website showcases our primary live flagship product:
 
-- **Schoolmate by Citizen Softwares**:
+- **Schoolmate by Citizen Software**:
   - **Native Android App**: Real-time push alerts, attendance tracking, educational videos, homework, one-tap UPI fee receipts, and direct parent-teacher communication.
   - **Web ERP for Administration**: Staff management, daily attendance tracking, automated conflict-free timetable scheduling, CBSE/State report card generation, and multi-branch management.
   - **Live GPS Telemetry**: Real-time school bus tracking with route maps, speed monitoring, and arrival geofence alerts.
@@ -68,4 +68,4 @@ This repository is optimized for Vercel static hosting:
 - **Phone**: [+91 72047 26501](tel:+917204726501)
 - **WhatsApp**: [Chat with us](https://wa.me/917204726501?text=Hi%2C%20I%20want%20to%20know%20more%20about%20school%20software)
 - **Email**: [contact@citizensoftwares.com](mailto:contact@citizensoftwares.com)
-- **Copyright**: © Citizen Softwares. All rights reserved.
+- **Copyright**: © Citizen Software. All rights reserved.

@@ -1,5 +1,5 @@
 /**
- * Citizen Softwares — Home & Products Page JavaScript (js/home.js)
+ * Citizen Software — Home & Products Page JavaScript (js/home.js)
  * High-performance, lean animations:
  * 1. Underline SVG Draw Animations (Hero + Schoolmate Section, unobserves after draw)
  * 2. Hero Phone & Laptop Looping Animation (SVG dashboard + realistic phone loop)

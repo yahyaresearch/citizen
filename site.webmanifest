@@ -1,7 +1,7 @@
 {
-  "name": "Citizen Softwares",
-  "short_name": "Citizen Softwares",
-  "description": "Schoolmate — School ERP and Mobile App for Schools by Citizen Softwares",
+  "name": "Citizen Software",
+  "short_name": "Citizen Software",
+  "description": "Schoolmate — School ERP and Mobile App for Schools by Citizen Software",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

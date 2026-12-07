@@ -1,5 +1,5 @@
 /**
- * Citizen Softwares — Contact & Demo Request JavaScript (js/contact.js)
+ * Citizen Software — Contact & Demo Request JavaScript (js/contact.js)
  * Implements client-side form validation with accessible error handling and success state.
  */
 

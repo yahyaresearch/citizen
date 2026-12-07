@@ -1,5 +1,5 @@
 /**
- * Citizen Softwares — Main JavaScript (js/main.js)
+ * Citizen Software — Main JavaScript (js/main.js)
  * Handles: Floating Pill Nav, Mobile Overlay Menu, Scroll Reveal (IntersectionObserver)
  */
 
