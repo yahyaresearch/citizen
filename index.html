@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,14 @@
   <meta name="description" content="Citizen Softwares builds specialized enterprise software products across India, including Schoolmate ERP for schools and institutions, construction &amp; engineering management, and manufacturing systems.">
   <meta name="keywords" content="Citizen Softwares, Schoolmate ERP, school management system India, school ERP software, enterprise software Maharashtra">
   <meta name="author" content="Citizen Softwares">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://citizensoftwares.com/">
 
   <!-- Favicon and Brand Icons -->
   <link rel="icon" href="/favicon.ico?v=c1" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/logo-mark-48.png?v=c1">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/logo-mark-96.png?v=c1">
+  <link rel="icon" type="image/png" sizes="144x144" href="/assets/brand/logo-mark-144.png?v=c1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/logo-mark-32.png?v=c1">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/logo-mark-192.png?v=c1">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/logo-mark-180.png?v=c1">
@@ -20,8 +24,8 @@
   <meta name="application-name" content="Citizen Softwares">
   <meta name="apple-mobile-web-app-title" content="Citizen Softwares">
   <link rel="preload" href="/assets/brand/logo-transparent.png?v=c1" as="image">
-  <link rel="preload" href="/videos/poster.webp" as="image" media="(min-width: 768px)">
-  <link rel="preload" href="/videos/poster-mobile.webp" as="image" media="(max-width: 767px)">
+  <link rel="preload" href="/videos/poster.webp" as="image" fetchpriority="high" media="(min-width: 768px)">
+  <link rel="preload" href="/videos/poster-mobile.webp" as="image" fetchpriority="high" media="(max-width: 767px)">
 
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
@@ -91,7 +95,10 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": [
+          "Organization",
+          "Corporation"
+        ],
         "@id": "https://citizensoftwares.com/#organization",
         "name": "Citizen Softwares",
         "legalName": "Citizen Softwares",
@@ -140,7 +147,7 @@
         "sameAs": [
           "https://citizensoftwares.com",
           "https://wa.me/917204726501",
-          "https://www.linkedin.com/company/citizensoftwares-pvt-ltd"
+          "https://www.linkedin.com/company/citizensoftwares"
         ],
         "contactPoint": [
           {
@@ -148,14 +155,22 @@
             "telephone": "+91-72047-26501",
             "contactType": "sales",
             "areaServed": "IN",
-            "availableLanguage": ["English", "Hindi", "Marathi"]
+            "availableLanguage": [
+              "English",
+              "Hindi",
+              "Marathi"
+            ]
           },
           {
             "@type": "ContactPoint",
             "telephone": "+91-72047-26501",
             "contactType": "customer support",
             "areaServed": "IN",
-            "availableLanguage": ["English", "Hindi", "Marathi"]
+            "availableLanguage": [
+              "English",
+              "Hindi",
+              "Marathi"
+            ]
           }
         ],
         "knowsAbout": [
@@ -184,6 +199,9 @@
         "@type": "WebSite",
         "@id": "https://citizensoftwares.com/#website",
         "name": "Citizen Softwares",
+        "alternateName": [
+          "citizensoftwares.com"
+        ],
         "url": "https://citizensoftwares.com/",
         "publisher": {
           "@id": "https://citizensoftwares.com/#organization"
@@ -393,7 +411,7 @@
   <header class="site-header" id="siteHeader" role="banner">
     <div class="header-inner">
       <!-- Logo -->
-      <a href="index.html" class="brand-link" aria-label="Citizen Softwares Homepage">
+      <a href="/" class="brand-link" aria-label="Citizen Softwares Homepage">
         <img src="/assets/brand/logo-transparent.png?v=c1" 
              srcset="/assets/brand/logo-transparent-36.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
              width="36" height="36" 
@@ -407,11 +425,11 @@
       <!-- Desktop Nav -->
       <nav class="nav-desktop" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link active" aria-current="page"><span class="nav-text-front">Home</span><span class="nav-text-back" aria-hidden="true">Home</span></a></li>
-          <li><a href="products.html" class="nav-link"><span class="nav-text-front">Our Products</span><span class="nav-text-back" aria-hidden="true">Our Products</span></a></li>
-          <li><a href="founders.html" class="nav-link"><span class="nav-text-front">Founders</span><span class="nav-text-back" aria-hidden="true">Founders</span></a></li>
-          <li><a href="about.html" class="nav-link"><span class="nav-text-front">About</span><span class="nav-text-back" aria-hidden="true">About</span></a></li>
-          <li><a href="contact.html" class="nav-link"><span class="nav-text-front">Contact</span><span class="nav-text-back" aria-hidden="true">Contact</span></a></li>
+          <li><a href="/" class="nav-link active" aria-current="page"><span class="nav-text-front">Home</span><span class="nav-text-back" aria-hidden="true">Home</span></a></li>
+          <li><a href="/products" class="nav-link"><span class="nav-text-front">Our Products</span><span class="nav-text-back" aria-hidden="true">Our Products</span></a></li>
+          <li><a href="/founders" class="nav-link"><span class="nav-text-front">Founders</span><span class="nav-text-back" aria-hidden="true">Founders</span></a></li>
+          <li><a href="/about" class="nav-link"><span class="nav-text-front">About</span><span class="nav-text-back" aria-hidden="true">About</span></a></li>
+          <li><a href="/contact" class="nav-link"><span class="nav-text-front">Contact</span><span class="nav-text-back" aria-hidden="true">Contact</span></a></li>
         </ul>
       </nav>
 
@@ -429,7 +447,7 @@
   <!-- Mobile Full-Screen Overlay Menu -->
   <nav class="mobile-overlay" id="mobileOverlay" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="mobile-overlay-header">
-      <a href="index.html" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
+      <a href="/" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
         <img src="/assets/brand/logo-transparent.png?v=c1" 
              srcset="/assets/brand/logo-transparent-32.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
              width="32" height="32" 
@@ -447,23 +465,23 @@
     <ul class="mobile-nav-list">
       <li class="mobile-nav-item">
         <span class="mobile-nav-index">01</span>
-        <a href="index.html" class="mobile-nav-link active">Home</a>
+        <a href="/" class="mobile-nav-link active">Home</a>
       </li>
       <li class="mobile-nav-item">
         <span class="mobile-nav-index">02</span>
-        <a href="products.html" class="mobile-nav-link">Our Products</a>
+        <a href="/products" class="mobile-nav-link">Our Products</a>
       </li>
       <li class="mobile-nav-item">
         <span class="mobile-nav-index">03</span>
-        <a href="founders.html" class="mobile-nav-link">Founders</a>
+        <a href="/founders" class="mobile-nav-link">Founders</a>
       </li>
       <li class="mobile-nav-item">
         <span class="mobile-nav-index">04</span>
-        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="/about" class="mobile-nav-link">About</a>
       </li>
       <li class="mobile-nav-item">
         <span class="mobile-nav-index">05</span>
-        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="/contact" class="mobile-nav-link">Contact</a>
       </li>
     </ul>
 
@@ -546,7 +564,7 @@
           </h1>
 
           <p class="company-hero-subline hero-stagger hero-stagger-3">
-            Dependable SaaS products for education, construction &amp; engineering, and manufacturing across India &mdash; built for speed and fair pricing.
+            Citizen Softwares builds dependable SaaS products for education, construction &amp; engineering, and manufacturing across India.
           </p>
 
           <p class="hero-trust-note hero-stagger hero-stagger-4">Trusted by 2 states and 8+ districts</p>
@@ -555,7 +573,7 @@
             <a href="https://wa.me/917204726501?text=Hello%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer" class="btn btn-primary hero-btn-primary">
               Book a Demo
             </a>
-            <a href="products.html" class="btn hero-btn-secondary">
+            <a href="/products" class="btn hero-btn-secondary">
               Explore Products
             </a>
             <a href="#who-we-are" class="hero-play-btn" aria-label="Scroll to overview">
@@ -1100,7 +1118,7 @@
             <div class="fields-showcase-grid" role="list">
               
               <!-- Education -->
-              <a href="products.html#education" class="field-showcase-card reveal" role="listitem" aria-label="Education: School management software. Live now: Schoolmate">
+              <a href="/products#education" class="field-showcase-card reveal" role="listitem" aria-label="Education: School management software. Live now: Schoolmate">
                 <div class="field-showcase-media">
                   <img loading="lazy" src="/education.png" alt="Education software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
@@ -1114,7 +1132,7 @@
               </a>
 
               <!-- Construction &amp; Engineering -->
-              <a href="products.html#real-estate" class="field-showcase-card reveal reveal-delay-1" role="listitem" aria-label="Construction &amp; Engineering software. Coming soon">
+              <a href="/products#real-estate" class="field-showcase-card reveal reveal-delay-1" role="listitem" aria-label="Construction &amp; Engineering software. Coming soon">
                 <div class="field-showcase-media">
                   <img loading="lazy" src="/real_estate.png" alt="Construction &amp; Engineering software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
@@ -1125,7 +1143,7 @@
               </a>
 
               <!-- Manufacturing -->
-              <a href="products.html#manufacturing" class="field-showcase-card reveal reveal-delay-2" role="listitem" aria-label="Manufacturing software. Coming soon">
+              <a href="/products#manufacturing" class="field-showcase-card reveal reveal-delay-2" role="listitem" aria-label="Manufacturing software. Coming soon">
                 <div class="field-showcase-media">
                   <img loading="lazy" src="/manufacturing.jpg" alt="Manufacturing software" class="field-showcase-img" width="320" height="320" decoding="async">
                 </div>
@@ -2105,7 +2123,7 @@
           </div>
           <div class="sm-more-products-grid">
             <!-- Construction &amp; Engineering Card -->
-            <a href="products.html#real-estate" class="sm-prod-card" aria-label="Explore Construction &amp; Engineering Platform preview">
+            <a href="/products#real-estate" class="sm-prod-card" aria-label="Explore Construction &amp; Engineering Platform preview">
               <div>
                 <div class="sm-prod-card-top">
                   <div class="sm-prod-card-icon-wrap" aria-hidden="true">
@@ -2140,7 +2158,7 @@
             </a>
 
             <!-- Manufacturing Card -->
-            <a href="products.html#manufacturing" class="sm-prod-card" aria-label="Explore Manufacturing ERP preview">
+            <a href="/products#manufacturing" class="sm-prod-card" aria-label="Explore Manufacturing ERP preview">
               <div>
                 <div class="sm-prod-card-top">
                   <div class="sm-prod-card-icon-wrap" aria-hidden="true">
@@ -2352,7 +2370,7 @@
               </li>
             </ul>
             <div class="presence-card-action">
-              <a href="contact.html" class="presence-btn-primary">
+              <a href="/contact" class="presence-btn-primary">
                 <span>Connect with our Network</span>
                 <svg class="icon icon-sm"><use href="#icon-arrow-up-right"></use></svg>
               </a>
@@ -2399,7 +2417,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
+          <a href="/" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
             <img loading="lazy" decoding="async" src="/assets/brand/logo-transparent.png?v=c1" 
                  srcset="/assets/brand/logo-transparent-36.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
                  width="36" height="36" 
@@ -2422,21 +2440,21 @@
         <div>
           <p class="footer-col-title">Products</p>
           <ul class="footer-nav-list">
-            <li><a href="products.html">Our Products</a></li>
-            <li><a href="products.html#education">Education (Schoolmate)</a></li>
-            <li><a href="products.html#real-estate">Construction &amp; Engineering</a></li>
-            <li><a href="products.html#manufacturing">Manufacturing</a></li>
-            <li><a href="schoolmate.html">Schoolmate Details</a></li>
+            <li><a href="/products">Our Products</a></li>
+            <li><a href="/products#education">Education (Schoolmate)</a></li>
+            <li><a href="/products#real-estate">Construction &amp; Engineering</a></li>
+            <li><a href="/products#manufacturing">Manufacturing</a></li>
+            <li><a href="/schoolmate">Schoolmate Details</a></li>
           </ul>
         </div>
 
         <div>
           <p class="footer-col-title">Company</p>
           <ul class="footer-nav-list">
-            <li><a href="founders.html">Founders &amp; Leadership</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="index.html#locations">Offices &amp; Network</a></li>
+            <li><a href="/founders">Founders &amp; Leadership</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/#locations">Offices &amp; Network</a></li>
           </ul>
         </div>
 
@@ -2454,8 +2472,8 @@
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; Citizen Softwares</p>
         <ul class="footer-legal-links">
-          <li><a href="contact.html">Privacy</a></li>
-          <li><a href="contact.html">Terms</a></li>
+          <li><a href="/contact">Privacy</a></li>
+          <li><a href="/contact">Terms</a></li>
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
       </div>
@@ -2491,7 +2509,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/js/main.js?v=7.0" defer></script>
+  <script src="/js/main.js?v=8.0" defer></script>
   <script src="/js/home.js?v=5.0" defer></script>
 </body>
 </html>

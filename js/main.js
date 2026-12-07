@@ -284,24 +284,24 @@
         }
       });
 
-      const minAnimationTime = isReducedMotion ? 250 : 750;
+      const minAnimationTime = isReducedMotion ? 150 : 450;
       const startTime = Date.now();
 
-      // Wait for hero video canplaythrough when active, capped at 4s fallback
+      // Wait briefly for first frame (loadeddata), capped at 900ms so LCP stays fast
       const videoReadyPromise = (heroVideo && !window.__heroVideoSkipped)
         ? new Promise((resolve) => {
-            if (heroVideo.readyState >= 4) {
+            if (heroVideo.readyState >= 2) {
               resolve();
               return;
             }
             const onReady = () => {
-              heroVideo.removeEventListener('canplaythrough', onReady);
+              heroVideo.removeEventListener('loadeddata', onReady);
               heroVideo.removeEventListener('error', onReady);
               resolve();
             };
-            heroVideo.addEventListener('canplaythrough', onReady, { once: true });
+            heroVideo.addEventListener('loadeddata', onReady, { once: true });
             heroVideo.addEventListener('error', onReady, { once: true });
-            setTimeout(onReady, 4000);
+            setTimeout(onReady, 900);
           })
         : Promise.resolve();
 
@@ -310,8 +310,7 @@
         setTimeout(resolve, remaining);
       });
 
-      // Never wait more than 4 seconds total
-      const maxFallbackTimer = setTimeout(dismissSplash, 4000);
+      const maxFallbackTimer = setTimeout(dismissSplash, 950);
 
       Promise.all([videoReadyPromise, minDelayPromise]).then(() => {
         clearTimeout(maxFallbackTimer);
@@ -354,7 +353,7 @@
       const sr = document.createElement('script');
       sr.type = 'speculationrules';
       sr.textContent = JSON.stringify({
-        prefetch: [{ source: 'list', urls: ['index.html', 'products.html', 'about.html', 'contact.html', 'schoolmate.html'] }]
+        prefetch: [{ source: 'list', urls: ['/', '/products', '/founders', '/about', '/contact', '/schoolmate'] }]
       });
       document.head.appendChild(sr);
     } catch (e) {}

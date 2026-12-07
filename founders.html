@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,14 @@
   <meta name="description" content="Meet the leadership and founders of Citizen Softwares: Zubair Ahmed (CEO), Yahya Mundewadi (CTO), Sulaiman Sikandar (CMO), and Shoaib Maindargi (COO).">
   <meta name="keywords" content="Citizen Softwares founders, Citizen Softwares leadership, Zubair Ahmed CEO, Yahya Mundewadi CTO, Sulaiman Sikandar CMO, Shoaib Maindargi COO, Citizen Softwares">
   <meta name="author" content="Citizen Softwares">
-  <link rel="canonical" href="https://citizensoftwares.com/founders.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://citizensoftwares.com/founders">
 
   <!-- Favicon and Brand Icons -->
   <link rel="icon" href="/favicon.ico?v=c1" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/logo-mark-48.png?v=c1">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/logo-mark-96.png?v=c1">
+  <link rel="icon" type="image/png" sizes="144x144" href="/assets/brand/logo-mark-144.png?v=c1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/logo-mark-32.png?v=c1">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/logo-mark-192.png?v=c1">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/logo-mark-180.png?v=c1">
@@ -22,7 +26,7 @@
 
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://citizensoftwares.com/founders.html">
+  <meta property="og:url" content="https://citizensoftwares.com/founders">
   <meta property="og:site_name" content="Citizen Softwares">
   <meta property="og:title" content="Founders &amp; Leadership | Citizen Softwares">
   <meta property="og:description" content="Meet the founders leading Citizen Softwares: Zubair Ahmed (CEO), Yahya Mundewadi (CTO), Sulaiman Sikandar (CMO), and Shoaib Maindargi (COO).">
@@ -61,8 +65,8 @@
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://citizensoftwares.com/founders.html#webpage",
-        "url": "https://citizensoftwares.com/founders.html",
+        "@id": "https://citizensoftwares.com/founders#webpage",
+        "url": "https://citizensoftwares.com/founders",
         "name": "Founders & Leadership | Citizen Softwares",
         "description": "Our leadership and founders of Citizen Softwares: Zubair Ahmed (CEO), Yahya Mundewadi (CTO), Sulaiman Sikandar (CMO), and Shoaib Maindargi (COO).",
         "isPartOf": {
@@ -73,7 +77,10 @@
         }
       },
       {
-        "@type": "Organization",
+        "@type": [
+          "Organization",
+          "Corporation"
+        ],
         "@id": "https://citizensoftwares.com/#organization",
         "name": "Citizen Softwares",
         "legalName": "Citizen Softwares",
@@ -83,29 +90,73 @@
           {
             "@type": "Person",
             "name": "Zubair Ahmed",
-            "jobTitle": "CEO (Chief Executive Officer)"
+            "jobTitle": "CEO (Chief Executive Officer)",
+            "worksFor": {
+              "@id": "https://citizensoftwares.com/#organization"
+            }
           },
           {
             "@type": "Person",
             "name": "Yahya Mundewadi",
-            "jobTitle": "CTO (Chief Technology Officer)"
+            "jobTitle": "CTO (Chief Technology Officer)",
+            "worksFor": {
+              "@id": "https://citizensoftwares.com/#organization"
+            },
+            "url": "https://yahya.in",
+            "sameAs": [
+              "https://yahya.in",
+              "https://www.linkedin.com/in/yahyamundewadi"
+            ]
           },
           {
             "@type": "Person",
             "name": "Sulaiman Sikandar",
-            "jobTitle": "CMO (Chief Marketing Officer)"
+            "jobTitle": "CMO (Chief Marketing Officer)",
+            "worksFor": {
+              "@id": "https://citizensoftwares.com/#organization"
+            }
           },
           {
             "@type": "Person",
             "name": "Shoaib Maindargi",
-            "jobTitle": "COO (Chief Operating Officer)"
+            "jobTitle": "COO (Chief Operating Officer)",
+            "worksFor": {
+              "@id": "https://citizensoftwares.com/#organization"
+            }
           }
         ],
         "sameAs": [
           "https://citizensoftwares.com",
           "https://wa.me/917204726501",
-          "https://www.linkedin.com/company/citizensoftwares-pvt-ltd",
+          "https://www.linkedin.com/company/citizensoftwares",
           "https://www.instagram.com/citizensoftwares"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://citizensoftwares.com/#website",
+        "name": "Citizen Softwares",
+        "alternateName": [
+          "citizensoftwares.com"
+        ],
+        "url": "https://citizensoftwares.com/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://citizensoftwares.com/founders#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Citizen Softwares",
+            "item": "https://citizensoftwares.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Founders & Leadership",
+            "item": "https://citizensoftwares.com/founders"
+          }
         ]
       }
     ]
@@ -133,7 +184,7 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader" role="banner">
     <div class="header-inner">
-      <a href="index.html" class="brand-link" aria-label="Citizen Softwares Homepage">
+      <a href="/" class="brand-link" aria-label="Citizen Softwares Homepage">
         <img src="/assets/brand/logo-transparent.png?v=c1" 
              srcset="/assets/brand/logo-transparent-36.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
              width="36" height="36" 
@@ -145,11 +196,11 @@
       </a>
       <nav class="nav-desktop" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link"><span class="nav-text-front">Home</span><span class="nav-text-back" aria-hidden="true">Home</span></a></li>
-          <li><a href="products.html" class="nav-link"><span class="nav-text-front">Our Products</span><span class="nav-text-back" aria-hidden="true">Our Products</span></a></li>
-          <li><a href="founders.html" class="nav-link active" aria-current="page"><span class="nav-text-front">Founders</span><span class="nav-text-back" aria-hidden="true">Founders</span></a></li>
-          <li><a href="about.html" class="nav-link"><span class="nav-text-front">About</span><span class="nav-text-back" aria-hidden="true">About</span></a></li>
-          <li><a href="contact.html" class="nav-link"><span class="nav-text-front">Contact</span><span class="nav-text-back" aria-hidden="true">Contact</span></a></li>
+          <li><a href="/" class="nav-link"><span class="nav-text-front">Home</span><span class="nav-text-back" aria-hidden="true">Home</span></a></li>
+          <li><a href="/products" class="nav-link"><span class="nav-text-front">Our Products</span><span class="nav-text-back" aria-hidden="true">Our Products</span></a></li>
+          <li><a href="/founders" class="nav-link active" aria-current="page"><span class="nav-text-front">Founders</span><span class="nav-text-back" aria-hidden="true">Founders</span></a></li>
+          <li><a href="/about" class="nav-link"><span class="nav-text-front">About</span><span class="nav-text-back" aria-hidden="true">About</span></a></li>
+          <li><a href="/contact" class="nav-link"><span class="nav-text-front">Contact</span><span class="nav-text-back" aria-hidden="true">Contact</span></a></li>
         </ul>
       </nav>
       <div class="header-cta">
@@ -165,7 +216,7 @@
   <!-- Mobile Overlay -->
   <nav class="mobile-overlay" id="mobileOverlay" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="mobile-overlay-header">
-      <a href="index.html" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
+      <a href="/" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
         <img src="/assets/brand/logo-transparent.png?v=c1" 
              srcset="/assets/brand/logo-transparent-32.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
              width="32" height="32" 
@@ -178,11 +229,11 @@
       </button>
     </div>
     <ul class="mobile-nav-list">
-      <li class="mobile-nav-item"><span class="mobile-nav-index">01</span><a href="index.html" class="mobile-nav-link">Home</a></li>
-      <li class="mobile-nav-item"><span class="mobile-nav-index">02</span><a href="products.html" class="mobile-nav-link">Our Products</a></li>
-      <li class="mobile-nav-item"><span class="mobile-nav-index">03</span><a href="founders.html" class="mobile-nav-link active">Founders</a></li>
-      <li class="mobile-nav-item"><span class="mobile-nav-index">04</span><a href="about.html" class="mobile-nav-link">About</a></li>
-      <li class="mobile-nav-item"><span class="mobile-nav-index">05</span><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      <li class="mobile-nav-item"><span class="mobile-nav-index">01</span><a href="/" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><span class="mobile-nav-index">02</span><a href="/products" class="mobile-nav-link">Our Products</a></li>
+      <li class="mobile-nav-item"><span class="mobile-nav-index">03</span><a href="/founders" class="mobile-nav-link active">Founders</a></li>
+      <li class="mobile-nav-item"><span class="mobile-nav-index">04</span><a href="/about" class="mobile-nav-link">About</a></li>
+      <li class="mobile-nav-item"><span class="mobile-nav-index">05</span><a href="/contact" class="mobile-nav-link">Contact</a></li>
     </ul>
     <div class="mobile-overlay-footer">
       <p class="mobile-footer-notice">Schoolmate app &mdash; coming soon on Google Play</p>
@@ -369,7 +420,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
+          <a href="/" class="brand-link brand-link-light" aria-label="Citizen Softwares Homepage">
             <img src="/assets/brand/logo-transparent.png?v=c1" 
                  srcset="/assets/brand/logo-transparent-36.png?v=c1 1x, /assets/brand/logo-transparent-72.png?v=c1 2x" 
                  width="36" height="36" 
@@ -388,19 +439,19 @@
         <div>
           <p class="footer-col-title">Products</p>
           <ul class="footer-nav-list">
-            <li><a href="products.html">Our Products</a></li>
-            <li><a href="products.html#education">Education (Schoolmate)</a></li>
-            <li><a href="products.html#real-estate">Construction &amp; Engineering</a></li>
-            <li><a href="products.html#manufacturing">Manufacturing</a></li>
-            <li><a href="schoolmate.html">Schoolmate Details</a></li>
+            <li><a href="/products">Our Products</a></li>
+            <li><a href="/products#education">Education (Schoolmate)</a></li>
+            <li><a href="/products#real-estate">Construction &amp; Engineering</a></li>
+            <li><a href="/products#manufacturing">Manufacturing</a></li>
+            <li><a href="/schoolmate">Schoolmate Details</a></li>
           </ul>
         </div>
         <div>
           <p class="footer-col-title">Company</p>
           <ul class="footer-nav-list">
-            <li><a href="founders.html">Founders</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="/founders">Founders</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -413,7 +464,7 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-copyright">&copy; Citizen Softwares</p>
-        <ul class="footer-legal-links"><li><a href="contact.html">Privacy</a></li><li><a href="sitemap.xml">Sitemap</a></li></ul>
+        <ul class="footer-legal-links"><li><a href="/contact">Privacy</a></li><li><a href="sitemap.xml">Sitemap</a></li></ul>
       </div>
     </div>
   </footer>
@@ -434,7 +485,7 @@
     </a>
   </div>
 
-  <script src="/js/main.js?v=7.0" defer></script>
+  <script src="/js/main.js?v=8.0" defer></script>
 </body>
 </html>
 
